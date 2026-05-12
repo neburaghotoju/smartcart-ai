@@ -202,3 +202,63 @@ body {
 .mesh-gradient {
   background: var(--gradient-mesh);
 }
+
+/* Base Button Styles */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.btn-base:active {
+  transform: scale(0.95);
+}
+
+/* Primary Button */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 14px 0 rgba(0, 74, 198, 0.25);
+  border: none;
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(0, 74, 198, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: rgba(243, 243, 254, 0.8); /* surface-container-low */
+  backdrop-filter: blur(8px);
+  color: var(--on-surface);
+  border: 1px solid rgba(0, 74, 198, 0.1);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover {
+  background: rgba(225, 226, 237, 0.9); /* surface-variant */
+  border-color: rgba(0, 74, 198, 0.2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Skeleton Loading Animation */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.skeleton-pulse {
+  animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background-color: var(--surface-container-high);
+  border-radius: 0.5rem;
+}
+

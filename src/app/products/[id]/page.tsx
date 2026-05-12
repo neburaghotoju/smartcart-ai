@@ -8,6 +8,8 @@ import ProductCard from '@/components/product/ProductCard';
 import { useCart } from '@/context/CartContext';
 import { notFound } from 'next/navigation';
 import ProductImage from '@/components/product/ProductImage';
+import FadeIn from '@/components/layout/FadeIn';
+import { Skeleton, TextSkeleton } from '@/components/ui/Skeleton';
 
 export default function ProductDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -72,10 +74,23 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
 
   if (isLoading) {
     return (
-      <main className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-40">
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
-          <p className="text-on-surface-variant font-medium">Loading product details...</p>
+      <main className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-xl">
+        <nav className="flex items-center gap-2 mb-stack-lg">
+          <Skeleton className="w-40 h-4" />
+        </nav>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-stack-xl items-start">
+          <Skeleton className="w-full aspect-square rounded-xl" />
+          <div className="flex flex-col gap-4">
+            <Skeleton className="w-20 h-4" />
+            <Skeleton className="w-3/4 h-10" />
+            <Skeleton className="w-1/3 h-8" />
+            <TextSkeleton lines={5} className="mt-4" />
+            <Skeleton className="w-full h-32 rounded-xl mt-6" />
+            <div className="flex gap-4 mt-8">
+              <Skeleton className="flex-1 h-14 rounded-xl" />
+              <Skeleton className="w-16 h-14 rounded-xl" />
+            </div>
+          </div>
         </div>
       </main>
     );
@@ -111,7 +126,7 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
       {/* Product Detail Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-stack-xl items-start">
         {/* Left Column: Product Image */}
-        <div className="space-y-stack-md">
+        <FadeIn delay={100} className="space-y-stack-md">
           <div className="bg-white rounded-xl overflow-hidden shadow-sm aspect-square relative border border-surface-container">
             <ProductImage 
               className="w-full h-full object-cover" 
@@ -138,10 +153,10 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
               </div>
             ))}
           </div>
-        </div>
+        </FadeIn>
 
         {/* Right Column: Product Info */}
-        <div className="flex flex-col">
+        <FadeIn delay={200} className="flex flex-col">
           <p className="text-primary font-bold uppercase tracking-widest text-xs mb-2">{product.category}</p>
           <h1 className="text-3xl md:text-4xl font-bold text-on-surface mb-stack-sm leading-tight">
             {product.name}
@@ -183,8 +198,8 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
             <div className="flex gap-stack-md">
               <button 
                 onClick={handleAddToCart}
-                className={`flex-1 font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg ${
-                  isAdded ? 'bg-secondary text-on-primary' : 'bg-primary text-on-primary hover:opacity-90 active:scale-95'
+                className={`flex-1 w-full text-lg py-4 shadow-lg ${
+                  isAdded ? 'btn-secondary text-secondary' : 'btn-primary'
                 }`}
               >
                 <span className="material-symbols-outlined">
@@ -192,8 +207,8 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
                 </span>
                 {isAdded ? 'Added to Cart' : 'Add to Cart'}
               </button>
-              <button className="bg-white border border-outline-variant text-on-surface-variant px-4 py-4 rounded-xl hover:text-error hover:border-error transition-all active:scale-95">
-                <span className="material-symbols-outlined">favorite</span>
+              <button className="btn-secondary px-6 text-on-surface-variant hover:text-error hover:border-error transition-colors">
+                <span className="material-symbols-outlined text-2xl">favorite</span>
               </button>
             </div>
           </div>
@@ -214,12 +229,12 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
               </div>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </div>
 
       {/* Related Products Section */}
       {relatedProducts.length > 0 && (
-        <section className="mt-stack-xl pt-stack-xl border-t border-outline-variant">
+        <FadeIn delay={300} className="mt-stack-xl pt-stack-xl border-t border-outline-variant">
           <div className="flex justify-between items-end mb-stack-lg">
             <div>
               <h2 className="text-2xl font-bold text-on-surface">Related Products</h2>
@@ -230,11 +245,13 @@ export default function ProductDetailsPage({ params }: { params: Promise<{ id: s
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
-            {relatedProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {relatedProducts.map((p, index) => (
+              <FadeIn key={p.id} delay={index * 100}>
+                <ProductCard product={p} />
+              </FadeIn>
             ))}
           </div>
-        </section>
+        </FadeIn>
       )}
     </main>
   );

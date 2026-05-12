@@ -5,6 +5,8 @@ import { supabase } from '@/lib/supabase';
 import { Product } from '@/types';
 import Link from 'next/link';
 import ProductCard from '@/components/product/ProductCard';
+import FadeIn from '@/components/layout/FadeIn';
+import { ProductCardSkeleton, TextSkeleton } from '@/components/ui/Skeleton';
 
 export default function AIRecommendationsPage() {
   const [budget, setBudget] = useState<number>(0);
@@ -182,15 +184,15 @@ export default function AIRecommendationsPage() {
                 )}
 
                 <button 
-                  className={`w-full py-4 rounded-xl font-bold text-lg transition-all shadow-md flex items-center justify-center gap-2 ${
-                    isSearching ? 'bg-surface-dim cursor-not-allowed' : 'bg-secondary-container text-on-primary hover:brightness-110 active:scale-[0.98]'
+                  className={`w-full py-4 text-lg transition-all shadow-md flex items-center justify-center gap-2 ${
+                    isSearching ? 'btn-base bg-surface-dim cursor-not-allowed text-on-surface-variant' : 'btn-primary'
                   }`}
                   disabled={isSearching}
                   type="submit"
                 >
                   {isSearching ? (
                     <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
+                      <div className="animate-spin rounded-full h-5 w-5 border-2 border-primary border-t-transparent"></div>
                       Analyzing Data...
                     </>
                   ) : (
@@ -213,12 +215,12 @@ export default function AIRecommendationsPage() {
                  <p className="text-on-surface-variant max-w-xs">Adjust your preferences and click the button to see real-time suggestions.</p>
               </div>
             ) : isSearching ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-stack-xl">
-                <div className="animate-bounce mb-4">
-                  <span className="material-symbols-outlined text-6xl text-primary">auto_awesome</span>
+              <div className="flex flex-col gap-4 w-full">
+                <TextSkeleton lines={2} className="mb-4" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                  <ProductCardSkeleton />
+                  <ProductCardSkeleton />
                 </div>
-                <h2 className="text-xl font-bold text-on-surface">Curating your selection...</h2>
-                <p className="text-on-surface-variant">Cross-referencing budget and category in our inventory.</p>
               </div>
             ) : (
               <>
@@ -232,8 +234,8 @@ export default function AIRecommendationsPage() {
 
                 {recommendations.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-                    {recommendations.map((product) => (
-                      <div key={product.id} className="flex flex-col gap-2">
+                    {recommendations.map((product, index) => (
+                      <FadeIn key={product.id} delay={index * 100} className="flex flex-col gap-2">
                         <ProductCard product={product} />
                         {product.ai_explanation && (
                           <div className="bg-tertiary-container/10 border border-tertiary-container/20 p-3 rounded-xl">
@@ -242,7 +244,7 @@ export default function AIRecommendationsPage() {
                             </p>
                           </div>
                         )}
-                      </div>
+                      </FadeIn>
                     ))}
                     
                     {/* Advice Banner */}
@@ -264,7 +266,7 @@ export default function AIRecommendationsPage() {
                     <p className="text-on-surface-variant">Try increasing your budget or changing the category for more results.</p>
                     <button 
                       onClick={() => { setShowResults(false); setBudget(0); }}
-                      className="text-primary font-bold hover:underline"
+                      className="btn-secondary"
                     >
                       Reset Filters
                     </button>

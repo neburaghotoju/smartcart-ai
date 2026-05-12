@@ -21,9 +21,9 @@ const Navbar = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      <div className="mx-auto w-full max-w-container-max px-margin-mobile md:px-margin-desktop py-4">
-        <nav className="glass-card rounded-[2rem] px-6 py-3 flex justify-between items-center shadow-premium">
+    <header className="sticky top-0 z-50 transition-all duration-300 pt-4 pb-2 px-margin-mobile md:px-margin-desktop w-full">
+      <div className="mx-auto w-full max-w-container-max">
+        <nav className="glass-card backdrop-blur-2xl bg-white/60 border border-white/50 rounded-3xl px-6 md:px-8 py-3 flex justify-between items-center shadow-premium">
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2 group">
               <div className="bg-primary p-1.5 rounded-xl shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
@@ -86,7 +86,7 @@ const Navbar = () => {
               </div>
             ) : (
               <Link href="/login">
-                <button className="bg-primary text-on-primary px-7 py-2.5 rounded-2xl font-bold text-label-lg shadow-lg shadow-primary/20 hover:bg-primary-container hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95">
+                <button className="btn-primary px-7 py-2.5 text-sm">
                   Sign In
                 </button>
               </Link>

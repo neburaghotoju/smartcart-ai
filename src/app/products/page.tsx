@@ -4,6 +4,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { Product } from '@/types';
 import ProductCard from '@/components/product/ProductCard';
+import FadeIn from '@/components/layout/FadeIn';
+import { ProductCardSkeleton } from '@/components/ui/Skeleton';
 
 const categories = ["Electronics", "Fashion", "Accessories", "Home"];
 
@@ -118,7 +120,7 @@ export default function ProductsPage() {
                   <span className="font-bold text-xs uppercase tracking-wider">AI SMART PICK</span>
                 </div>
                 <p className="text-xs text-on-surface-variant mb-stack-md">Finding it hard to choose? Let me curate a list based on your budget and tech needs.</p>
-                <button className="w-full py-2 bg-tertiary text-on-tertiary rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">
+                <button className="w-full btn-secondary">
                   Personalize Store
                 </button>
               </div>
@@ -158,9 +160,10 @@ export default function ProductsPage() {
           </div>
 
           {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
-              <p className="text-on-surface-variant font-medium">Curating products for you...</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <ProductCardSkeleton key={index} />
+              ))}
             </div>
           ) : error ? (
             <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -169,15 +172,17 @@ export default function ProductsPage() {
               <p className="text-on-surface-variant mb-6">{error}</p>
               <button 
                 onClick={() => window.location.reload()}
-                className="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold hover:opacity-90"
+                className="btn-primary"
               >
                 Try Again
               </button>
             </div>
           ) : filteredProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {filteredProducts.map((product, index) => (
+                <FadeIn key={product.id} delay={index * 100}>
+                  <ProductCard product={product} />
+                </FadeIn>
               ))}
             </div>
           ) : (

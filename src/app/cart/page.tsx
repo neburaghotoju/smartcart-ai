@@ -6,6 +6,7 @@ import { useCart } from '@/context/CartContext';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { useRouter } from 'next/navigation';
 import ProductImage from '@/components/product/ProductImage';
+import FadeIn from '@/components/layout/FadeIn';
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, cartTotal, cartCount, checkout } = useCart();
@@ -44,7 +45,7 @@ export default function CartPage() {
             Looks like you haven&apos;t added any products to your cart yet. Explore our curated selections and let AI find the perfect match for you.
           </p>
           <Link href="/products">
-            <button className="bg-primary text-on-primary px-8 py-4 rounded-xl font-bold text-lg hover:shadow-md transition-all active:scale-95">
+            <button className="btn-primary px-8 py-4 text-lg">
               Start Shopping
             </button>
           </Link>
@@ -78,8 +79,8 @@ export default function CartPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-stack-xl items-start">
             {/* Cart Items List */}
             <div className="lg:col-span-2 space-y-stack-md">
-              {cart.map((item) => (
-                <div key={item.id} className="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-surface-variant/30 flex flex-col md:flex-row gap-gutter group hover:shadow-md transition-all">
+              {cart.map((item, index) => (
+                <FadeIn key={item.id} delay={index * 100} className="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-surface-variant/30 flex flex-col md:flex-row gap-gutter group hover:shadow-md transition-all">
                   <div className="w-full md:w-32 aspect-square rounded-xl overflow-hidden bg-surface-container-low flex-shrink-0">
                     <ProductImage className="w-full h-full object-cover" src={item.image} alt={item.name} />
                   </div>
@@ -119,10 +120,10 @@ export default function CartPage() {
                       <span className="font-bold text-xl text-primary">₦{(item.price * item.quantity).toLocaleString()}</span>
                     </div>
                   </div>
-                </div>
+                </FadeIn>
               ))}
 
-              <Link href="/products" className="inline-flex items-center gap-2 text-primary font-bold hover:underline py-4">
+              <Link href="/products" className="btn-secondary mt-4">
                 <span className="material-symbols-outlined">arrow_back</span>
                 Continue Shopping
               </Link>
@@ -156,10 +157,10 @@ export default function CartPage() {
                 <button 
                   onClick={handleCheckout}
                   disabled={loading || success}
-                  className={`w-full font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mb-stack-md ${
+                  className={`w-full mb-stack-md py-4 text-lg ${
                     loading || success 
-                      ? 'bg-surface-container-highest text-on-surface-variant cursor-not-allowed' 
-                      : 'bg-primary text-on-primary hover:opacity-90 active:scale-95'
+                      ? 'btn-base bg-surface-container-highest text-on-surface-variant cursor-not-allowed' 
+                      : 'btn-primary'
                   }`}
                 >
                   {loading ? (
